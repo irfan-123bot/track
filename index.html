@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <i class="fa-solid fa-dumbbell"></i>
+        <span>Gym Tracker</span>
+    </div>
+    <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+    <nav id="desktopNav">
+        <a href="#" class="nav-link active" data-page="home"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="#" class="nav-link" data-page="workout"><i class="fa-solid fa-dumbbell"></i> Workout</a>
+        <a href="#" class="nav-link" data-page="progress"><i class="fa-solid fa-chart-line"></i> Progress</a>
+        <a href="#" class="nav-link" data-page="nutrition"><i class="fa-solid fa-utensils"></i> Nutrition</a>
+        <a href="#" class="nav-link" data-page="profile"><i class="fa-solid fa-user"></i> Profile</a>
+        <a href="#" class="nav-link" data-page="about"><i class="fa-solid fa-circle-info"></i> About</a>
+    </nav>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+    <a href="#" class="nav-link active" data-page="home"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="#" class="nav-link" data-page="workout"><i class="fa-solid fa-dumbbell"></i> Workout</a>
+    <a href="#" class="nav-link" data-page="progress"><i class="fa-solid fa-chart-line"></i> Progress</a>
+    <a href="#" class="nav-link" data-page="nutrition"><i class="fa-solid fa-utensils"></i> Nutrition</a>
+    <a href="#" class="nav-link" data-page="profile"><i class="fa-solid fa-user"></i> Profile</a>
+    <a href="#" class="nav-link" data-page="about"><i class="fa-solid fa-circle-info"></i> About</a>
+</div>
+
+<section id="home" class="page active-page">
+    <h1>Dashboard</h1>
+    <p class="welcome">Selamat datang di Gym Tracker. Pantau latihan, nutrisi, dan perkembangan tubuhmu setiap hari.</p>
+    <div class="dashboard-grid">
+        <div class="card"><i class="fa-solid fa-fire"></i><h3>Latihan Hari Ini</h3><p id="todayWorkout">0</p></div>
+        <div class="card"><i class="fa-solid fa-calendar-week"></i><h3>Minggu Ini</h3><p id="weekWorkout">0</p></div>
+        <div class="card"><i class="fa-solid fa-calendar-days"></i><h3>Bulan Ini</h3><p id="monthWorkout">0</p></div>
+        <div class="card"><i class="fa-solid fa-weight-hanging"></i><h3>Total Volume</h3><p id="totalVolume">0 kg</p></div>
+        <div class="card"><i class="fa-solid fa-trophy"></i><h3>Personal Record</h3><p id="latestPR">Belum ada</p></div>
+        <div class="card"><i class="fa-solid fa-bullseye"></i><h3>Target Harian</h3><p id="dailyGoal">0%</p></div>
+    </div>
+    <div class="motivation-card">
+        <h2><i class="fa-solid fa-fire"></i> Bakarr</h2>
+        <blockquote id="dailyQuote">Besi di depanmu tidak peduli dengan alasanmu, ia hanya akan tunduk pada usahamu</blockquote>
+    </div>
+</section>
+
+<section id="workout" class="page">
+    <h1>Workout Tracker</h1>
+    <p class="section-description">Catat setiap latihan untuk memantau perkembanganmu.</p>
+    
+    <div class="form-card">
+        <h2 id="workoutFormTitle"><i class="fa-solid fa-plus"></i> Tambah Latihan</h2>
+        <form id="workoutForm">
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>Kategori</label>
+                    <select id="category" required>
+                        <option value="">Pilih</option>
+                        <option>Push</option><option>Pull</option><option>Legs</option>
+                        <option>Upper</option><option>Lower</option><option>Full Body</option><option>Cardio</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Nama Latihan</label>
+                    <input type="text" id="exercise" placeholder="Contoh: Bench Press" required>
+                </div>
+                <div class="input-group">
+                    <label>Berat (kg)</label>
+                    <input type="number" id="weight" min="0" required>
+                </div>
+                <div class="input-group">
+                    <label>Set</label>
+                    <input type="number" id="sets" min="1" required>
+                </div>
+                <div class="input-group">
+                    <label>Repetisi</label>
+                    <input type="number" id="reps" min="1" required>
+                </div>
+                <div class="input-group">
+                    <label>Durasi (menit)</label>
+                    <input type="number" id="duration" min="0">
+                </div>
+                <div class="input-group full">
+                    <label>Catatan</label>
+                    <textarea id="note" rows="3" placeholder="Contoh: Set terakhir gagal di repetisi ke-8"></textarea>
+                </div>
+                <div class="input-group">
+                    <label>Tanggal</label>
+                    <input type="date" id="date" required>
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button type="submit" class="btn-primary" id="btnSaveWorkout"><i class="fa-solid fa-floppy-disk"></i> Simpan Latihan</button>
+                <button type="button" class="btn-secondary" id="btnCancelEdit" style="display: none;"><i class="fa-solid fa-xmark"></i> Batal Edit</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="filter-card">
+        <h2><i class="fa-solid fa-filter"></i> Filter Data</h2>
+        <div class="filter-grid">
+            <input type="text" id="searchWorkout" placeholder="Cari latihan...">
+            <select id="filterCategory">
+                <option value="">Semua Kategori</option>
+                <option>Push</option><option>Pull</option><option>Legs</option>
+                <option>Upper</option><option>Lower</option><option>Full Body</option><option>Cardio</option>
+            </select>
+            <input type="date" id="filterDate">
+        </div>
+    </div>
+
+    <div class="table-card">
+        <h2><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Latihan</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Tanggal</th>
+                    <th>Kategori</th>
+                    <th>Latihan</th>
+                    <th>Berat</th>
+                    <th>Set</th>
+                    <th>Rep</th>
+                    <th>Durasi</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="workoutTable"></tbody>
+        </table>
+    </div>
+</section>
+
+<section id="progress" class="page">
+    <h1>Progress</h1>
+    <p class="section-description">Pantau perkembangan latihan dan perubahan tubuhmu dari waktu ke waktu.</p>
+
+    <div class="dashboard-grid">
+        <div class="card"><i class="fa-solid fa-dumbbell"></i><h3>Total Latihan</h3><p id="totalWorkout">0</p></div>
+        <div class="card"><i class="fa-solid fa-layer-group"></i><h3>Total Set</h3><p id="totalSets">0</p></div>
+        <div class="card"><i class="fa-solid fa-repeat"></i><h3>Total Repetisi</h3><p id="totalReps">0</p></div>
+        <div class="card"><i class="fa-solid fa-weight-hanging"></i><h3>Total Volume</h3><p id="progressVolume">0 kg</p></div>
+        <div class="card"><i class="fa-solid fa-trophy"></i><h3>Personal Record</h3><p id="bestPR">Belum Ada</p></div>
+        <div class="card"><i class="fa-solid fa-chart-simple"></i><h3>Target Tercapai</h3><p id="goalPercent">0%</p></div>
+    </div>
+
+    <div class="table-card">
+        <h2><i class="fa-solid fa-arrow-trend-up"></i> Perbandingan Latihan (Latihan Sama)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Latihan</th>
+                    <th>Pertama Kali (kg)</th>
+                    <th>Terbaru (kg)</th>
+                    <th>Perubahan</th>
+                </tr>
+            </thead>
+            <tbody id="comparisonTable"></tbody>
+        </table>
+    </div>
+
+    <div class="chart-card">
+        <h2><i class="fa-solid fa-chart-line"></i> Grafik Beban Tertinggi per Hari</h2>
+        <canvas id="weightChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h2><i class="fa-solid fa-chart-column"></i> Volume Latihan per Hari</h2>
+        <canvas id="volumeChart"></canvas>
+    </div>
+
+    <div class="form-card">
+        <h2><i class="fa-solid fa-weight-scale"></i> Body Progress</h2>
+        <div class="form-grid">
+            <div class="input-group"><label>Berat Badan (kg)</label><input type="number" id="bodyWeight"></div>
+            <div class="input-group"><label>Tinggi Badan (cm)</label><input type="number" id="bodyHeight"></div>
+            <div class="input-group"><label>BMI</label><input type="text" id="bmiResult" readonly></div>
+            <div class="input-group"><label>Status BMI</label><input type="text" id="bmiStatus" readonly></div>
+        </div>
+        <button id="saveBody" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Simpan Progress</button>
+    </div>
+
+    <div class="photo-card">
+        <h2><i class="fa-solid fa-camera"></i> Before & After</h2>
+        <div class="photo-grid">
+            <div>
+                <h3>Before</h3>
+                <input type="file" id="beforePhoto" accept="image/*">
+                <img id="beforePreview" alt="Preview Before">
+            </div>
+            <div>
+                <h3>After</h3>
+                <input type="file" id="afterPhoto" accept="image/*">
+                <img id="afterPreview" alt="Preview After">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="nutrition" class="page">
+    <h1>Nutrition Tracker</h1>
+    <p class="section-description">Pantau asupan kalori dan makronutrien harianmu.</p>
+
+    <div class="form-card">
+        <h2><i class="fa-solid fa-bullseye"></i> Target Harian</h2>
+        <div class="form-grid">
+            <div class="input-group"><label>Target Kalori</label><input type="number" id="targetCalories"></div>
+            <div class="input-group"><label>Target Protein (g)</label><input type="number" id="targetProtein"></div>
+            <div class="input-group"><label>Target Karbo (g)</label><input type="number" id="targetCarbs"></div>
+            <div class="input-group"><label>Target Lemak (g)</label><input type="number" id="targetFat"></div>
+        </div>
+        <button id="saveTarget" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Simpan Target</button>
+    </div>
+
+    <div class="form-card">
+        <h2><i class="fa-solid fa-utensils"></i> Tambah Makanan</h2>
+        <form id="foodForm">
+            <div class="form-grid">
+                <div class="input-group"><label>Nama Makanan</label><input type="text" id="foodName" required></div>
+                <div class="input-group"><label>Kalori</label><input type="number" id="calories" required></div>
+                <div class="input-group"><label>Protein (g)</label><input type="number" id="protein" required></div>
+                <div class="input-group"><label>Karbo (g)</label><input type="number" id="carbs" required></div>
+                <div class="input-group"><label>Lemak (g)</label><input type="number" id="fat" required></div>
+                <div class="input-group"><label>Tanggal</label><input type="date" id="foodDate" required></div>
+            </div>
+            <button type="submit" class="btn-primary"><i class="fa-solid fa-plus"></i> Tambah Makanan</button>
+        </form>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="card"><i class="fa-solid fa-fire"></i><h3>Total Kalori</h3><p id="totalCalories">0</p></div>
+        <div class="card"><i class="fa-solid fa-drumstick-bite"></i><h3>Total Protein</h3><p id="totalProtein">0 g</p></div>
+        <div class="card"><i class="fa-solid fa-bread-slice"></i><h3>Total Karbo</h3><p id="totalCarbs">0 g</p></div>
+        <div class="card"><i class="fa-solid fa-cheese"></i><h3>Total Lemak</h3><p id="totalFat">0 g</p></div>
+    </div>
+
+    <div class="form-card">
+        <h2><i class="fa-solid fa-chart-pie"></i> Progress Target</h2>
+        <p>Kalori</p><progress id="calorieBar" value="0" max="100"></progress>
+        <p>Protein</p><progress id="proteinBar" value="0" max="100"></progress>
+        <p>Karbo</p><progress id="carbBar" value="0" max="100"></progress>
+        <p>Lemak</p><progress id="fatBar" value="0" max="100"></progress>
+    </div>
+
+    <div class="table-card">
+        <h2><i class="fa-solid fa-list"></i> Riwayat Makanan</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Tanggal</th><th>Makanan</th><th>Kalori</th><th>Protein</th><th>Karbo</th><th>Lemak</th><th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="foodTable"></tbody>
+        </table>
+    </div>
+</section>
+
+<section id="profile" class="page">
+    <h1>Profile</h1>
+    <p class="section-description">Data diri dan tujuan fitness kamu.</p>
+
+    <div class="form-card">
+        <h2><i class="fa-solid fa-user"></i> Informasi Pengguna</h2>
+        <div class="form-grid">
+            <div class="input-group"><label>Nama</label><input type="text" id="userName"></div>
+            <div class="input-group"><label>Umur</label><input type="number" id="userAge"></div>
+            <div class="input-group">
+                <label>Jenis Kelamin</label>
+                <select id="userGender">
+                    <option value="">Pilih</option><option>Laki-laki</option><option>Perempuan</option>
+                </select>
+            </div>
+        </div>
+        <button id="saveProfile" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Simpan Profile</button>
+    </div>
+
+    <div class="form-card">
+        <h2><i class="fa-solid fa-bullseye"></i> Goals Latihan</h2>
+        <div class="form-grid">
+            <div class="input-group"><label>Target Berat Badan (kg)</label><input type="number" id="goalWeight"></div>
+            <div class="input-group"><label>Latihan per Minggu</label><input type="number" id="goalWorkout"></div>
+        </div>
+        <button id="saveGoals" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Simpan Goals</button>
+    </div>
+</section>
+
+<section id="about" class="page">
+    <h1>About</h1>
+    <div class="form-card">
+        <h2>Tentang Aplikasi</h2>
+        <p>Gym Tracker adalah website sederhana untuk mencatat latihan, nutrisi, dan perkembangan tubuh.</p>
+        <p>Semua data disimpan secara lokal di browser menggunakan <b>Local Storage</b>.</p>
+    </div>
+    <div class="form-card">
+        <h2>Reset Data</h2>
+        <button id="resetData" class="btn-danger"><i class="fa-solid fa-trash"></i> Hapus Semua Data</button>
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
